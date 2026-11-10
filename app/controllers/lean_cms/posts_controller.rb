@@ -33,7 +33,7 @@ module LeanCms
       @post.last_edited_by = current_user
 
       if @post.save
-        redirect_to lean_cms_posts_path, notice: 'Post created successfully.'
+        redirect_to lean_cms_posts_path, notice: t("lean_cms.posts.flash.created")
       else
         render :new, status: :unprocessable_entity
       end
@@ -46,7 +46,7 @@ module LeanCms
       @post.last_edited_by = current_user
 
       if @post.update(post_params)
-        redirect_to lean_cms_posts_path, notice: 'Post updated successfully.'
+        redirect_to lean_cms_posts_path, notice: t("lean_cms.posts.flash.updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -54,7 +54,7 @@ module LeanCms
 
     def destroy
       @post.destroy
-      redirect_to lean_cms_posts_path, notice: 'Post deleted successfully.'
+      redirect_to lean_cms_posts_path, notice: t("lean_cms.posts.flash.deleted")
     end
 
     private
@@ -65,7 +65,7 @@ module LeanCms
 
     def authorize_edit
       unless can_edit?(@post)
-        redirect_to lean_cms_posts_path, alert: 'You are not authorized to edit this post.'
+        redirect_to lean_cms_posts_path, alert: t("lean_cms.posts.flash.unauthorized")
       end
     end
 

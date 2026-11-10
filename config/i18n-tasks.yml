@@ -14,8 +14,12 @@ ignore_unused:
   - "date.*"
   - "time.*"
   - "datetime.*"
+  - "activerecord.*"
+  - "errors.*"
 
-# Rails ships these for :en.
+# Rails provides the :en defaults for these.
 ignore_missing:
   - "date.*"
   - "datetime.*"
+  - "activerecord.*"
+  - "errors.*"

@@ -93,9 +93,9 @@ The admin ships with English (`en`) and Brazilian Portuguese (`pt-BR`) locales a
 config.i18n.default_locale = :"pt-BR"
 ```
 
-> **Coverage:** only the dashboard and the admin layout (sidebar, header) are translated so far; the rest of the admin is still English-only and is being translated in follow-up releases.
+> **Coverage:** only the dashboard, the admin layout (sidebar, header), and posts are translated so far; the rest of the admin is still English-only and is being translated in follow-up releases.
 
-Dates rendered by the admin (`format_date` / `format_datetime`) use two named formats you can override per locale in your own `config/locales/*.yml`:
+Dates rendered by the admin (`format_date` / `format_datetime` / `format_short_date`) use named formats you can override per locale in your own `config/locales/*.yml`:
 
 ```yaml
 pt-BR:
@@ -105,6 +105,7 @@ pt-BR:
   time:
     formats:
       lean_cms_datetime: "%d/%m/%Y %H:%M"
+      lean_cms_short_date: "%d/%m/%y"
 ```
 
 Your app's locale files take precedence over the gem's, so you can override any `lean_cms.*` string (or the pt-BR month/day names the gem ships) the same way. To add a new language, copy `config/locales/lean_cms.en.yml` from the gem, translate it, and drop it into your app — or open a PR to ship it upstream.

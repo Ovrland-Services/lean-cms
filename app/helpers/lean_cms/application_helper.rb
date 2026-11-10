@@ -27,6 +27,16 @@ module LeanCms
       I18n.l(datetime, format: :lean_cms_datetime)
     end
 
+    def format_short_date(datetime)
+      return unless datetime
+      return datetime.to_date.to_s unless I18n.exists?("time.formats.lean_cms_short_date")
+      I18n.l(datetime, format: :lean_cms_short_date)
+    end
+
+    def status_label(status)
+      t("lean_cms.statuses.#{status}", default: status.to_s.humanize)
+    end
+
     # Status badge colors
     def status_badge_class(status)
       case status.to_s
