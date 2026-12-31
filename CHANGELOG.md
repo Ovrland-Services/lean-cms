@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.15] — 2026-12-31
+
+Security fix for host apps (image_processing 2.x is now allowed) and the first part of the admin's Brazilian Portuguese translation. English output is unchanged.
+
 ### Added
 - **Rails i18n support** — the engine now ships `config/locales/lean_cms.en.yml` and `config/locales/lean_cms.pt-BR.yml`, picked up automatically by `Rails::Engine` (no host config needed). The admin follows the host's `I18n.locale`; hosts opt into Portuguese via `config.i18n.default_locale = :"pt-BR"`. Keys live under the `lean_cms.*` namespace, starting with the dashboard page and shared `lean_cms.statuses.*` labels. pt-BR month/day names ship in-gem, so no `rails-i18n` dependency is required.
 - **`format_date` / `format_datetime` helpers are locale-aware** — they now localize via `I18n.l` with the `date.formats.lean_cms_date` / `time.formats.lean_cms_datetime` formats (overridable per-locale by hosts). English output is unchanged.
@@ -253,7 +257,8 @@ Hosts moving from in-app auth to gem auth should:
 - `lean_cms:stats` rake task — prints content field counts by page
 - `LeanCms::SyncHelper` — SQLite database sync between local and production
 
-[Unreleased]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.14...HEAD
+[Unreleased]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.15...HEAD
+[0.2.15]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.14...v0.2.15
 [0.2.14]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.13...v0.2.14
 [0.2.13]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.12...v0.2.13
 [0.2.12]: https://github.com/Ovrland-Services/lean-cms/compare/v0.2.11...v0.2.12
