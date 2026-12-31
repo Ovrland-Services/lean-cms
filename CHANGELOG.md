@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Admin layout translated** — sidebar, header, notifications bell, and content-lock banner now use `lean_cms.shared.*` / `lean_cms.content_lock.*` keys. The admin layout's `<html lang>` follows `I18n.locale`. pt-BR `datetime.distance_in_words` ships in-gem so `time_ago_in_words` reads naturally ("há 3 dias").
 - **`i18n-tasks` check in CI** — fails on keys used in views but missing from a locale, unused keys, and inconsistent interpolations.
 
+### Security
+- **`image_processing` may now be 2.x** (`>= 1.2, < 3`, was `~> 1.2`). 1.x has critical advisories (GHSA-jm85-wxjw-3vv5, GHSA-v99p-m5vm-fqqc) whose fixes are only in 2.x, and the old pin kept host apps from taking them. Lean CMS loads `image_processing/vips` at boot, so it now depends on `ruby-vips` (`>= 2.1`) itself, which image_processing 1.x used to bring in; host apps don't need a Gemfile change. 2.0 also turns off post-resize sharpening by default.
+
 ### Notes
 - **Partial coverage: only the dashboard and the admin layout (sidebar, header) are translated so far.** The rest of the admin (posts, pages, settings, auth screens, mailers) is still English-only and will be translated in follow-up releases. Because `format_date` / `format_datetime` are shared helpers, pt-BR hosts will already see Portuguese dates on otherwise-English pages (e.g. the activity log at `/lean-cms/activity`) until those pages are translated.
 

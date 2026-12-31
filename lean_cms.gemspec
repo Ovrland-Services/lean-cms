@@ -45,7 +45,8 @@ Gem::Specification.new do |spec|
   spec.add_dependency "kaminari",        "~> 1.2"   # pagination
   spec.add_dependency "pundit",          "~> 2.5"   # authorization policies
   spec.add_dependency "noticed",         "~> 2.0"   # in-app + email/SMS notifications
-  spec.add_dependency "image_processing", "~> 1.2"  # ActiveStorage variants
+  spec.add_dependency "image_processing", ">= 1.2", "< 3"  # ActiveStorage variants; 2.x fixes critical advisories
+  spec.add_dependency "ruby-vips", ">= 2.1"  # lib/lean_cms.rb loads image_processing/vips; image_processing 2.x no longer brings it
   spec.add_dependency "meta-tags",       "~> 2.20"  # SEO meta tag helpers
   spec.add_dependency "rack-attack",     "~> 6.7"   # rate limiting
   spec.add_dependency "http",            "~> 5.0"   # HTTP client for notification delivery
