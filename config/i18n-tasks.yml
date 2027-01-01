@@ -19,7 +19,8 @@ ignore_unused:
 
 # Rails provides the :en defaults for these.
 ignore_missing:
-  - "date.*"
-  - "datetime.*"
-  - "activerecord.*"
-  - "errors.*"
+  - "date.{month_names,abbr_month_names,day_names,abbr_day_names}"
+  - "datetime.distance_in_words.*"
+  - "activerecord.models.lean_cms/post"
+  - "activerecord.attributes.lean_cms/post.*"
+  - "errors.messages.{blank,taken,required}"
