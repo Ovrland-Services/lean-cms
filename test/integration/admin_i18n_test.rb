@@ -4,6 +4,7 @@ require "action_dispatch/testing/integration"
 class AdminI18nTest < ActionDispatch::IntegrationTest
   setup do
     LeanCms::Session.delete_all
+    LeanCms::Post.delete_all
     User.delete_all
     User.create!(
       email_address: "admin@example.com",

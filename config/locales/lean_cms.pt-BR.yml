@@ -89,8 +89,74 @@ pt-BR:
         empty: Nenhuma notificação nova
         view_all: Ver todas as notificações
 
+    posts:
+      content_types:
+        blog: Blog
+        portfolio: Portfólio
+
+      flash:
+        created: Post criado com sucesso.
+        updated: Post atualizado com sucesso.
+        deleted: Post excluído com sucesso.
+        unauthorized: Você não tem permissão para editar este post.
+
+      index:
+        title: Posts
+        subtitle: Gerencie seus posts de blog e itens de portfólio
+        new_post: Novo post
+        columns:
+          title: Título
+          type: Tipo
+          status: Status
+          author: Autor
+          published: Publicado em
+          actions: Ações
+        confirm_delete: Tem certeza de que deseja excluir este post?
+        empty:
+          title: Nenhum post ainda
+          description: Comece criando seu primeiro post de blog ou item de portfólio.
+          create: Criar post
+
+      new:
+        title: Novo post
+        heading: Criar novo post
+        subtitle: Escreva um novo post de blog ou adicione um item de portfólio
+
+      edit:
+        title: Editar post
+        last_edited_by: "Última edição por %{user}"
+        view_history: "Ver histórico (%{count})"
+
+      form:
+        errors_header:
+          one: "1 erro impediu que este post fosse salvo:"
+          other: "%{count} erros impediram que este post fosse salvo:"
+        sections:
+          details: Detalhes do post
+          content: Conteúdo
+          publishing: Publicação
+        post_type: Tipo de post
+        content_types:
+          blog: Post de blog
+          portfolio: Item de portfólio
+        placeholders:
+          title: Digite o título do post
+          slug: slug-do-post
+          excerpt: Breve resumo do post (exibido nas listagens)
+        hints:
+          slug: Versão do título para a URL. Deixe em branco para gerar automaticamente.
+          featured_image: "Envie uma imagem de destaque para este post. Tamanho recomendado: 1200x630px."
+          publish_at: Os posts só ficam visíveis se estiverem publicados e a data/hora já tiver passado.
+        featured_image: Imagem de destaque
+        current_featured_image: Imagem de destaque atual
+        publish_at: Data e hora de publicação
+        cancel: Cancelar
+        create: Criar post
+        update: Atualizar post
+
   time:
     formats:
+      lean_cms_short_date: "%d/%m/%Y"
       lean_cms_datetime: "%-d de %B de %Y às %H:%M"
 
   datetime:
@@ -129,3 +195,24 @@ pt-BR:
       almost_x_years:
         one: quase 1 ano
         other: quase %{count} anos
+
+  activerecord:
+    models:
+      lean_cms/post:
+        one: Post
+        other: Posts
+    attributes:
+      lean_cms/post:
+        title: Título
+        slug: Slug
+        excerpt: Resumo
+        body: Texto
+        status: Status
+        author: Autor
+        published_at: Publicado em
+
+  errors:
+    messages:
+      blank: não pode ficar em branco
+      taken: já está em uso
+      required: é obrigatório

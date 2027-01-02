@@ -77,9 +77,75 @@ en:
         empty: No new notifications
         view_all: View all notifications
 
+    posts:
+      content_types:
+        blog: Blog
+        portfolio: Portfolio
+
+      flash:
+        created: Post created successfully.
+        updated: Post updated successfully.
+        deleted: Post deleted successfully.
+        unauthorized: You are not authorized to edit this post.
+
+      index:
+        title: Posts
+        subtitle: Manage your blog posts and portfolio items
+        new_post: New Post
+        columns:
+          title: Title
+          type: Type
+          status: Status
+          author: Author
+          published: Published
+          actions: Actions
+        confirm_delete: Are you sure you want to delete this post?
+        empty:
+          title: No posts yet
+          description: Get started by creating your first blog post or portfolio item.
+          create: Create Post
+
+      new:
+        title: New Post
+        heading: Create New Post
+        subtitle: Write a new blog post or add a portfolio item
+
+      edit:
+        title: Edit Post
+        last_edited_by: "Last edited by %{user}"
+        view_history: "View History (%{count})"
+
+      form:
+        errors_header:
+          one: "1 error prohibited this post from being saved:"
+          other: "%{count} errors prohibited this post from being saved:"
+        sections:
+          details: Post Details
+          content: Content
+          publishing: Publishing
+        post_type: Post Type
+        content_types:
+          blog: Blog Post
+          portfolio: Portfolio Item
+        placeholders:
+          title: Enter post title
+          slug: post-slug
+          excerpt: Brief summary of the post (shown in listings)
+        hints:
+          slug: URL-friendly version of the title. Leave blank to auto-generate.
+          featured_image: "Upload a featured image for this post. Recommended size: 1200x630px for best display."
+          publish_at: Posts will only be visible if published and the date/time has passed.
+        featured_image: Featured Image
+        current_featured_image: Current featured image
+        publish_at: Publish Date & Time
+        cancel: Cancel
+        create: Create Post
+        update: Update Post
+
   date:
     formats:
       lean_cms_date: "%B %d, %Y"
   time:
     formats:
+      lean_cms_short_date: "%b %d, %Y"
       lean_cms_datetime: "%B %d, %Y at %I:%M %p"

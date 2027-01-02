@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Posts admin translated** — index, new/edit, and form use `lean_cms.posts.*` keys; flash messages too. pt-BR ships `activerecord.attributes.lean_cms/post.*` and the generic `errors.messages` used by gem models (`blank`, `taken`, `required`), so validation errors read naturally without `rails-i18n`.
+- **`status_label` helper** — shared, translated status labels (`lean_cms.statuses.*`) for the dashboard and posts. **`format_short_date`** helper with an overridable `time.formats.lean_cms_short_date` format.
+
+### Notes
+- **Partial coverage: only the dashboard, the admin layout (sidebar, header), and posts are translated so far.** The rest of the admin (pages, settings, auth screens, mailers) is still English-only and will be translated in follow-up releases. Because `format_date` / `format_datetime` are shared helpers, pt-BR hosts will already see Portuguese dates on otherwise-English pages (e.g. the activity log at `/lean-cms/activity`) until those pages are translated.
+
 ## [0.2.15] — 2026-12-31
 
 Security fix for host apps (image_processing 2.x is now allowed) and the first part of the admin's Brazilian Portuguese translation. English output is unchanged.
